@@ -1,0 +1,230 @@
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\appsettings.json
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.staticwebassets.runtime.json
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.staticwebassets.endpoints.json
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.exe
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.deps.json
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.runtimeconfig.json
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Task Board Project.pdb
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.AssemblyInfoInputs.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.AssemblyInfo.cs
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.csproj.CoreCompileInputs.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.RazorAssemblyInfo.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.RazorAssemblyInfo.cs
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\scopedcss\bundle\Task Board Project.styles.css
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\scopedcss\projectbundle\Task Board Project.bundle.scp.css
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\bffd2plth3-61n19gt1b8.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\nfg4mnug22-xtxxf3hu2r.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\67dsql310s-bqjiyaj88i.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\71nqybinq1-c2jlpeoesf.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\stqdk6icba-erw9l3u2r3.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\ahwjyrylf0-aexeepp0ev.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\67k75v7f2z-d7shbmvgxk.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\9na40lpz4d-ausgxo2sd3.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\kak8235ako-k8d9w2qqmf.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\7t9y2ic1t0-cosvhxvwiu.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\loag191vqr-ub07r2b239.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\dfj0qxri8i-fvhpjtyr6v.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\8er5bjztoy-b7pk76d08c.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\sznqezajdt-fsbi9cje9m.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\a5bbd7kxxd-rzd6atqjts.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\7n1auyi1oc-ee0r1s7dh0.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\a8k5daiqu8-dxx9fxp4il.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\md6abxv30w-jd9uben2k1.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\elyh52jxqp-khv3u5hwcm.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\pqh5r9c5xy-r4e9w2rdcm.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\lk8nogzutf-lcd1t2u6c8.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\gabu5ptr5e-c2oey78nd0.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\j7wrp3bh93-tdbxkamptv.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\sf9r80fjyx-j5mq2jizvt.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\5hww94lo6x-06098lyss8.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\ha6oakzelv-nvvlpmu67g.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\i1kyzgrxlk-s35ty4nyc5.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\t0zljw4dmb-pj5nd1wqec.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\mt2r7uoay5-46ein0sx1k.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\o3l72gk3s5-v0zj4ognzu.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\68koe07t6u-37tfw0ft22.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\weoxfb0y74-hrwsygsryq.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\0ii9yri2mk-pk9g2wxc8p.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\9231neu0yj-ft3s53vfgj.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\ztamrt8s1m-6cfz1n2cew.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\hq8xbrvbdt-6pdc2jztkx.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\id8bm6m8r0-493y06b0oq.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\hgj0bejf9l-iovd86k7lj.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\siif4axvia-vr1egmr9el.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\bsi1ki76eu-kbrnm935zg.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\fh6cemnk91-jj8uyg4cgr.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\o26tm0bkcw-y7v9cxd14o.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\qaumebeylz-notf2xhcfb.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\ltqv9hml1c-h1s4sie4z3.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\erdknhim9m-63fj8s7r0e.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\kqhz9dxeap-0j3bgjxly4.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\eu6dpfteya-47otxtyo56.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\l22tef3o0v-4v8eqarkd7.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\6jlpo3dpgt-356vix0kms.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\mjovpd7oei-83jwlth58m.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\ufyoor9c1n-mrlpezrjn3.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\7jm8ajbugc-lzl9nlhx6b.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\tt98q54dbs-ag7o75518u.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\e3exzp1a7g-x0q3zqp4vz.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\oqhir2lmdl-0i3buxo5is.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\prq2nzup7b-o1o13a6vjx.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\gmrbiul79h-ttgo8qnofa.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\lpu0wh3uks-2z0ns9nrw6.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\nk9pj6kzag-muycvpuwrr.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\hx7mwskej1-87fc7y1x7t.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\lgndsdzllf-mlv21k5csn.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\581spymexc-qxj0vb43ro.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\8jomm9ul7g-qxj0vb43ro.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.dll
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\refint\Task Board Project.dll
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.pdb
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.genruntimeconfig.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\ref\Task Board Project.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Azure.Core.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Azure.Identity.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Humanizer.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Build.Locator.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Logging.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Options.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Identity.Client.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.IdentityModel.Logging.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.IdentityModel.Tokens.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.SqlServer.Server.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.ClientModel.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Configuration.ConfigurationManager.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Memory.Data.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Runtime.Caching.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Security.Permissions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\System.Windows.Extensions.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\unix\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Data.SqlClient.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Runtime.Caching.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
+C:\Users\renzo\source\repos\Task Board Project\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Board Project.csproj.AssemblyReference.cache
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\Task Boa.D535C8D6.Up2Date
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\9jcwk70uvv-g41hg26xql.gz
+C:\Users\renzo\source\repos\Task Board Project\obj\Debug\net9.0\compressed\zvw3rjkoyw-8w1udlusk7.gz
