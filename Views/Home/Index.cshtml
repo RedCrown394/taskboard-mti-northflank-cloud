@@ -1,0 +1,360 @@
+﻿@using Task_Board_Project.Models
+@using Task_Board_Project.Models.ViewModels
+@model TaskBoardViewModel
+@{
+    ViewData["Title"] = "Task Board";
+}
+
+<div id="app-container" class="h-full w-full overflow-auto" style="background: #F4F5F7;">
+    <!-- Header -->
+    <header class="border-b" style="background: #FFFFFF; border-color: #DFE1E6;">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded flex items-center justify-center text-white font-bold text-sm" style="background: #0052CC;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold" style="color: #172B4D;">Task Board</h1>
+                        <p class="text-sm" style="color: #5E6C84;">Organize and prioritize your work</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <!-- Export Button (Text instead of icon) -->
+                    <button id="export-btn" class="px-3 py-2 rounded text-sm font-medium hover:bg-gray-100" style="color: #5E6C84;">
+                        Export
+                    </button>
+                    <!-- User Info -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold" style="background: #6554C0;">
+                            @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
+                        </div>
+                        <span class="text-sm font-medium" style="color: #172B4D;">@User.Identity?.Name</span>
+                    </div>
+                    <!-- Logout (No + Create button here anymore) -->
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline">
+                        <button type="submit" class="px-3 py-2 rounded text-sm font-medium hover:bg-gray-100" style="color: #5E6C84;">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Tabs - Added Calendar -->
+        <div class="border-t" style="border-color: #DFE1E6;">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex gap-2">
+                    <button class="tab-button active" data-tab="board">Board</button>
+                    <button class="tab-button" data-tab="calendar">Calendar</button>
+                    <button class="tab-button" data-tab="categories">Categories</button>
+                    <button class="tab-button" data-tab="archive">Archive</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bulk Operations Toolbar -->
+    <div id="bulk-toolbar" class="max-w-7xl mx-auto px-6 mt-4 hidden">
+        <div class="p-4 rounded flex items-center justify-between" style="background: #0052CC; color: white;">
+            <div class="flex items-center gap-4">
+                <span id="selected-count" class="font-semibold">0 tasks selected</span>
+                <button id="select-all-btn" class="px-3 py-1 rounded text-sm font-medium" style="background: rgba(255,255,255,0.2);">Select All</button>
+                <button id="deselect-all-btn" class="px-3 py-1 rounded text-sm font-medium" style="background: rgba(255,255,255,0.2);">Deselect All</button>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-sm opacity-90">Move to:</span>
+                <button class="bulk-move-btn px-3 py-1 rounded text-sm font-medium" data-status="backlog" style="background: rgba(255,255,255,0.2);">Backlog</button>
+                <button class="bulk-move-btn px-3 py-1 rounded text-sm font-medium" data-status="todo" style="background: rgba(255,255,255,0.2);">To Do</button>
+                <button class="bulk-move-btn px-3 py-1 rounded text-sm font-medium" data-status="progress" style="background: rgba(255,255,255,0.2);">In Progress</button>
+                <button class="bulk-move-btn px-3 py-1 rounded text-sm font-medium" data-status="review" style="background: rgba(255,255,255,0.2);">Review</button>
+                <button class="bulk-move-btn px-3 py-1 rounded text-sm font-medium" data-status="done" style="background: rgba(255,255,255,0.2);">Done</button>
+            </div>
+            <button id="bulk-delete-btn" class="px-3 py-1 rounded text-sm font-medium" style="background: #DE350B; color: white;">
+                Delete Selected
+            </button>
+        </div>
+    </div>
+
+    <!-- Board View -->
+    <main id="board-view" class="max-w-7xl mx-auto px-6 py-6">
+        <!-- Create Button + Filters -->
+        <div class="mb-6 p-4 rounded" style="background: #FFFFFF; border: 1px solid #DFE1E6;">
+            <div class="flex justify-between items-center mb-4 pb-4 border-b" style="border-color: #DFE1E6;">
+                <h3 class="text-sm font-semibold" style="color: #172B4D;">Quick Actions</h3>
+                <button id="create-task-btn" class="btn-primary px-4 py-2 rounded font-medium text-sm text-white" style="background: #0052CC;">
+                    + Create Task
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-2" style="color: #5E6C84;">SEARCH</label>
+                    <input type="text" id="search-input" placeholder="Search tasks..." 
+                           class="w-full px-3 py-2 border rounded text-sm" style="background: #FAFBFC; border-color: #DFE1E6;">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-2" style="color: #5E6C84;">CATEGORY</label>
+                    <select id="category-filter" class="w-full px-3 py-2 border rounded text-sm" style="background: #FAFBFC; border-color: #DFE1E6;">
+                        <option value="">All Categories</option>
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.Id">@category.Name</option>
+                        }
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-2" style="color: #5E6C84;">PRIORITY</label>
+                    <select id="priority-filter" class="w-full px-3 py-2 border rounded text-sm" style="background: #FAFBFC; border-color: #DFE1E6;">
+                        <option value="">All Priorities</option>
+                        <option value="critical">Critical</option>
+                        <option value="highest">Highest</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                        <option value="lowest">Lowest</option>
+                        <option value="trivial">Trivial</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button id="clear-filters-btn" class="w-full px-3 py-2 rounded text-sm font-medium" style="background: #FFFFFF; border: 1px solid #DFE1E6; color: #42526E;">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <!-- Backlog -->
+            <div class="status-column" data-status="backlog">
+                <div class="mb-3">
+                    <h2 class="text-sm font-semibold uppercase tracking-wide px-3" style="color: #5E6C84;">
+                        BACKLOG <span class="task-count">@Model.BacklogTasks.Count</span>
+                    </h2>
+                </div>
+                <div class="task-column space-y-3 min-h-[200px] p-2 rounded" data-status="backlog" style="background: #F4F5F7;">
+                    @foreach (var task in Model.BacklogTasks)
+                    {
+                        @await Html.PartialAsync("~/Views/Task/_TaskCard.cshtml", task)
+                    }
+                </div>
+            </div>
+            <!-- To Do -->
+            <div class="status-column" data-status="todo">
+                <div class="mb-3">
+                    <h2 class="text-sm font-semibold uppercase tracking-wide px-3" style="color: #5E6C84;">
+                        TO DO <span class="task-count">@Model.TodoTasks.Count</span>
+                    </h2>
+                </div>
+                <div class="task-column space-y-3 min-h-[200px] p-2 rounded" data-status="todo" style="background: #F4F5F7;">
+                    @foreach (var task in Model.TodoTasks)
+                    {
+                        @await Html.PartialAsync("~/Views/Task/_TaskCard.cshtml", task)
+                    }
+                </div>
+            </div>
+            <!-- In Progress -->
+            <div class="status-column" data-status="progress">
+                <div class="mb-3">
+                    <h2 class="text-sm font-semibold uppercase tracking-wide px-3" style="color: #5E6C84;">
+                        IN PROGRESS <span class="task-count">@Model.InProgressTasks.Count</span>
+                    </h2>
+                </div>
+                <div class="task-column space-y-3 min-h-[200px] p-2 rounded" data-status="progress" style="background: #F4F5F7;">
+                    @foreach (var task in Model.InProgressTasks)
+                    {
+                        @await Html.PartialAsync("~/Views/Task/_TaskCard.cshtml", task)
+                    }
+                </div>
+            </div>
+            <!-- Review -->
+            <div class="status-column" data-status="review">
+                <div class="mb-3">
+                    <h2 class="text-sm font-semibold uppercase tracking-wide px-3" style="color: #5E6C84;">
+                        REVIEW <span class="task-count">@Model.ReviewTasks.Count</span>
+                    </h2>
+                </div>
+                <div class="task-column space-y-3 min-h-[200px] p-2 rounded" data-status="review" style="background: #F4F5F7;">
+                    @foreach (var task in Model.ReviewTasks)
+                    {
+                        @await Html.PartialAsync("~/Views/Task/_TaskCard.cshtml", task)
+                    }
+                </div>
+            </div>
+            <!-- Done -->
+            <div class="status-column" data-status="done">
+                <div class="mb-3">
+                    <h2 class="text-sm font-semibold uppercase tracking-wide px-3" style="color: #5E6C84;">
+                        DONE <span class="task-count">@Model.DoneTasks.Count</span>
+                    </h2>
+                </div>
+                <div class="task-column space-y-3 min-h-[200px] p-2 rounded" data-status="done" style="background: #F4F5F7;">
+                    @foreach (var task in Model.DoneTasks)
+                    {
+                        @await Html.PartialAsync("~/Views/Task/_TaskCard.cshtml", task)
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (!Model.Tasks.Any(t => !t.Archived))
+        {
+            <div class="text-center py-20">
+                <div class="text-6xl mb-4">📋</div>
+                <h3 class="text-xl font-semibold mb-2" style="color: #172B4D;">No tasks yet</h3>
+                <p class="text-sm mb-4" style="color: #5E6C84;">Create your first task to get started</p>
+            </div>
+        }
+    </main>
+
+    <!-- Calendar View (NEW) -->
+    <main id="calendar-view" class="max-w-7xl mx-auto px-6 py-6 hidden">
+        <div class="mb-6 p-4 rounded" style="background: #FFFFFF; border: 1px solid #DFE1E6;">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <button id="calendar-prev-btn" class="p-2 rounded hover:bg-gray-100" style="color: #5E6C84;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <h2 id="calendar-month-year" class="text-xl font-semibold" style="color: #172B4D;">January 2026</h2>
+                    <button id="calendar-next-btn" class="p-2 rounded hover:bg-gray-100" style="color: #5E6C84;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="calendar-today-btn" class="px-3 py-1 rounded text-sm font-medium" style="background: #0052CC; color: white;">
+                        Today
+                    </button>
+                    <button id="calendar-create-btn" class="px-3 py-1 rounded text-sm font-medium" style="background: #FFFFFF; border: 1px solid #DFE1E6; color: #42526E;">
+                        + New Task
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="rounded overflow-hidden" style="background: #FFFFFF; border: 1px solid #DFE1E6;">
+            <!-- Days Header -->
+            <div class="grid grid-cols-7 border-b" style="border-color: #DFE1E6;">
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Sun</div>
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Mon</div>
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Tue</div>
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Wed</div>
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Thu</div>
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Fri</div>
+                <div class="p-3 text-center text-xs font-semibold uppercase" style="color: #5E6C84; background: #F4F5F7;">Sat</div>
+            </div>
+            <!-- Calendar Days -->
+            <div id="calendar-grid" class="grid grid-cols-7">
+                <!-- Days will be rendered by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="mt-4 flex items-center gap-6 text-xs" style="color: #5E6C84;">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded" style="background: #DE350B;"></span>
+                <span>Overdue</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded" style="background: #FF8B00;"></span>
+                <span>Due Today</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded" style="background: #0052CC;"></span>
+                <span>Upcoming</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded" style="background: #00875A;"></span>
+                <span>Completed</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Categories View -->
+    <main id="categories-view" class="max-w-7xl mx-auto px-6 py-6 hidden">
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-semibold" style="color: #172B4D;">Categories</h2>
+                <p class="text-sm mt-1" style="color: #5E6C84;">Manage your task categories</p>
+            </div>
+            <button id="create-category-btn" class="btn-primary px-4 py-2 rounded font-medium text-sm text-white" style="background: #0052CC;">
+                + New Category
+            </button>
+        </div>
+        <div id="categories-list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            @foreach (var category in Model.Categories)
+            {
+                @await Html.PartialAsync("~/Views/Category/_CategoryCard.cshtml", category)
+            }
+        </div>
+        @if (!Model.Categories.Any())
+        {
+            <div class="text-center py-20">
+                <div class="text-6xl mb-4">🏷️</div>
+                <h3 class="text-xl font-semibold mb-2" style="color: #172B4D;">No categories yet</h3>
+                <p class="text-sm mb-4" style="color: #5E6C84;">Create your first category to organize tasks</p>
+            </div>
+        }
+    </main>
+
+    <!-- Archive View -->
+    <main id="archive-view" class="max-w-7xl mx-auto px-6 py-6 hidden">
+        <div class="mb-6">
+            <h2 class="text-2xl font-semibold" style="color: #172B4D;">Archived Tasks</h2>
+            <p class="text-sm mt-1" style="color: #5E6C84;">View and restore archived tasks</p>
+        </div>
+        <div id="archive-list" class="space-y-3">
+            @if (Model.ArchivedTasks.Any())
+            {
+                @foreach (var task in Model.ArchivedTasks)
+                {
+                    <div class="card-shadow p-4 rounded flex justify-between items-center" style="background: #FFFFFF; border: 1px solid #DFE1E6;">
+                        <div>
+                            <h3 class="font-medium text-sm" style="color: #172B4D;">@task.Title</h3>
+                            <div class="flex items-center gap-3 mt-1">
+                                @if (task.Category != null)
+                                {
+                                    <span class="text-xs" style="color: @task.Category.Color;">@task.Category.Name</span>
+                                }
+                                <span class="text-xs" style="color: #5E6C84;">@task.Priority</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="restore-task-btn px-3 py-1 rounded text-sm text-white" data-task-id="@task.Id" style="background: #0052CC;">Restore</button>
+                            <button class="delete-archived-btn px-3 py-1 rounded text-sm" data-task-id="@task.Id" style="color: #DE350B;">Delete</button>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center py-20">
+                    <div class="text-6xl mb-4">📦</div>
+                    <h3 class="text-xl font-semibold mb-2" style="color: #172B4D;">No archived tasks</h3>
+                    <p class="text-sm" style="color: #5E6C84;">Completed tasks you archive will appear here</p>
+                </div>
+            }
+        </div>
+    </main>
+</div>
+
+<!-- Modals -->
+@await Html.PartialAsync("~/Views/Task/_TaskModal.cshtml", Model.Categories.ToList())
+@await Html.PartialAsync("~/Views/Category/_CategoryModal.cshtml")
+@await Html.PartialAsync("~/Views/Shared/_DeleteModal.cshtml")
+@await Html.PartialAsync("~/Views/Shared/_ExportModal.cshtml")
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed top-6 right-6 z-50 space-y-2"></div>
+
+@section Scripts {
+    <script src="~/js/taskboard.js" asp-append-version="true"></script>
+}

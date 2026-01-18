@@ -1,0 +1,45 @@
+﻿<div id="category-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center" style="background: rgba(9, 30, 66, 0.54);">
+    <div class="modal rounded-lg w-full max-w-md mx-4 p-6" style="background: #FFFFFF;">
+        <div class="flex items-center justify-between mb-6">
+            <h2 id="category-modal-title" class="text-xl font-semibold" style="color: #172B4D;">Create Category</h2>
+            <button id="close-category-modal-btn" class="p-1 rounded hover:bg-gray-100" style="color: #5E6C84;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <form id="category-form">
+            <input type="hidden" id="category-id" value="">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Name *</label>
+                    <input type="text" id="category-name-input" required placeholder="Enter category name"
+                           class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Color</label>
+                    <div class="grid grid-cols-8 gap-2">
+                        @foreach (var color in new[] { "#6554C0", "#00875A", "#FF5630", "#0052CC", "#FF8B00", "#36B37E", "#DE350B", "#5E6C84" })
+                        {
+                            <button type="button" class="color-option w-8 h-8 rounded border-2" data-color="@color"
+                                    style="background: @color; border-color: @(color == "#6554C0" ? "#0052CC" : "transparent");"></button>
+                        }
+                    </div>
+                    <input type="hidden" id="category-color-input" value="#6554C0">
+                </div>
+            </div>
+            <div class="flex gap-3 mt-6 pt-6 border-t" style="border-color: #DFE1E6;">
+                <button type="submit" id="submit-category-btn" class="px-4 py-2 rounded font-medium text-sm text-white" style="background: #0052CC;">
+                    Create
+                </button>
+                <button type="button" id="cancel-category-modal-btn" class="px-4 py-2 rounded font-medium text-sm" style="color: #42526E;">
+                    Cancel
+                </button>
+                <button type="button" id="delete-category-btn" class="ml-auto px-4 py-2 rounded font-medium text-sm hidden" style="color: #DE350B;">
+                    Delete
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

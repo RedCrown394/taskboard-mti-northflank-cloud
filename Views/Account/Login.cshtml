@@ -1,0 +1,96 @@
+@model Task_Board_Project.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Task Board</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>* { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="h-full" style="background: #F4F5F7;">
+    <div class="min-h-full flex items-center justify-center py-12 px-4">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Logo -->
+            <div class="text-center">
+                <div class="mx-auto w-16 h-16 rounded-lg flex items-center justify-center text-white" style="background: #0052CC;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </div>
+                <h2 class="mt-6 text-3xl font-bold" style="color: #172B4D;">Task Board</h2>
+                <p class="mt-2 text-sm" style="color: #5E6C84;">Sign in to your account</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="rounded-lg shadow-lg p-8" style="background: #FFFFFF;">
+                <form asp-action="Login" asp-controller="Account" method="post" class="space-y-6">
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    
+                    <!-- Error Message -->
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="text-sm p-3 rounded" style="background: #FFEBE6; color: #DE350B;">
+                            <asp-validation-summary="ModelOnly" />
+                            Invalid username or password
+                        </div>
+                    }
+
+                    <!-- Username -->
+                    <div>
+                        <label asp-for="Username" class="block text-sm font-semibold mb-2" style="color: #172B4D;">Username</label>
+                        <input asp-for="Username" 
+                               type="text" 
+                               class="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2" 
+                               style="border-color: #DFE1E6; color: #172B4D;"
+                               placeholder="Enter your username" />
+                        <span asp-validation-for="Username" class="text-xs" style="color: #DE350B;"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div>
+                        <label asp-for="Password" class="block text-sm font-semibold mb-2" style="color: #172B4D;">Password</label>
+                        <input asp-for="Password" 
+                               type="password" 
+                               class="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2" 
+                               style="border-color: #DFE1E6; color: #172B4D;"
+                               placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="text-xs" style="color: #DE350B;"></span>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center">
+                        <input asp-for="RememberMe" type="checkbox" class="h-4 w-4 rounded" style="accent-color: #0052CC;" />
+                        <label asp-for="RememberMe" class="ml-2 text-sm" style="color: #5E6C84;">Remember me</label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" 
+                            class="w-full py-3 px-4 rounded-lg font-semibold text-white transition-all hover:opacity-90"
+                            style="background: #0052CC;">
+                        Sign In
+                    </button>
+                </form>
+
+                <!-- Demo Credentials -->
+                <div class="mt-6 p-4 rounded-lg" style="background: #F4F5F7;">
+                    <p class="text-xs font-semibold mb-2" style="color: #5E6C84;">DEMO CREDENTIALS</p>
+                    <p class="text-sm" style="color: #172B4D;">
+                        <strong>Username:</strong> admin<br />
+                        <strong>Password:</strong> admin
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

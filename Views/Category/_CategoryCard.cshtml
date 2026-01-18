@@ -1,0 +1,20 @@
+﻿@model Task_Board_Project.Models.Category
+@{
+    var taskCount = Model.Tasks?.Count(t => !t.Archived) ?? 0;
+}
+
+<div class="category-card card-shadow p-4 rounded cursor-pointer hover:shadow-md transition-shadow" 
+     data-category-id="@Model.Id" 
+     data-category-name="@Model.Name" 
+     data-category-color="@Model.Color"
+     style="background: #FFFFFF; border: 1px solid #DFE1E6;">
+    <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded flex items-center justify-center" style="background: @Model.Color;">
+            <span class="text-white text-lg">🏷️</span>
+        </div>
+        <div>
+            <h3 class="font-semibold text-sm" style="color: #172B4D;">@Model.Name</h3>
+            <p class="text-xs" style="color: #5E6C84;">@taskCount task@(taskCount != 1 ? "s" : "")</p>
+        </div>
+    </div>
+</div>

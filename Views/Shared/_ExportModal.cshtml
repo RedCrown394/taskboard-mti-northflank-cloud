@@ -1,0 +1,27 @@
+<div id="export-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center" style="background: rgba(9, 30, 66, 0.54);">
+    <div class="modal rounded-lg w-full max-w-md mx-4 p-6" style="background: #FFFFFF;">
+        <h3 class="text-lg font-semibold mb-4" style="color: #172B4D;">Export Data</h3>
+        <p class="text-sm mb-6" style="color: #5E6C84;">Choose a format to export your tasks</p>
+        <div class="space-y-3">
+            <a href="/api/Task/export/json" download class="block w-full px-4 py-3 rounded font-medium text-sm text-left flex items-center justify-between" style="background: #F4F5F7; color: #172B4D;">
+                <span>Export as JSON</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </a>
+            <a href="/api/Task/export/csv" download class="block w-full px-4 py-3 rounded font-medium text-sm text-left flex items-center justify-between" style="background: #F4F5F7; color: #172B4D;">
+                <span>Export as CSV</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </a>
+        </div>
+        <button id="close-export-modal-btn" class="mt-6 w-full px-4 py-2 rounded font-medium text-sm" style="color: #42526E;">
+            Cancel
+        </button>
+    </div>
+</div>

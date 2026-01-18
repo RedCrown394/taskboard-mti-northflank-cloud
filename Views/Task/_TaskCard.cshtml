@@ -1,0 +1,227 @@
+﻿@model Task_Board_Project.Models.TaskItem
+@{
+    // Priority colors and icons - using index access instead of named tuples
+    var priorityConfig = new Dictionary<string, (string, string, string, string)>
+    {
+        { "critical", ("#FFEBE6", "#BF2600", "🔥", "Critical") },
+        { "highest", ("#FFEBE6", "#DE350B", "⬆⬆", "Highest") },
+        { "high", ("#FFEBE6", "#FF5630", "⬆", "High") },
+        { "medium", ("#FFF0B3", "#FF8B00", "➡", "Medium") },
+        { "low", ("#E3FCEF", "#00875A", "⬇", "Low") },
+        { "lowest", ("#E3FCEF", "#36B37E", "⬇⬇", "Lowest") },
+        { "trivial", ("#F4F5F7", "#5E6C84", "—", "Trivial") }
+    };
+
+    var config = priorityConfig.ContainsKey(Model.Priority) 
+        ? priorityConfig[Model.Priority] 
+        : ("#FFF0B3", "#FF8B00", "➡", "Medium");
+    
+    // Extract tuple values to local variables
+    var priorityBg = config.Item1;
+    var priorityText = config.Item2;
+    var priorityIcon = config.Item3;
+    var priorityLabel = config.Item4;
+
+    var isOverdue = Model.EstimatedTime.HasValue && Model.EstimatedTime < DateTime.UtcNow && Model.Status != "done";
+    var isDueSoon = Model.EstimatedTime.HasValue && !isOverdue && (Model.EstimatedTime.Value - DateTime.UtcNow).TotalDays <= 2;
+    var commentCount = Model.Comments?.Count ?? 0;
+    var totalHours = Model.TimeEntries?.Sum(te => te.Hours) ?? 0;
+    var hasDependencies = Model.DependsOn?.Any() ?? false;
+
+    // Parse subtasks
+    var completedSubtasks = 0;
+    var totalSubtasks = 0;
+    if (!string.IsNullOrEmpty(Model.Subtasks))
+    {
+        try
+        {
+            var subtaskList = System.Text.Json.JsonSerializer.Deserialize<List<Dictionary<string, object>>>(Model.Subtasks);
+            if (subtaskList != null)
+            {
+                totalSubtasks = subtaskList.Count;
+                completedSubtasks = subtaskList.Count(s => s.ContainsKey("completed") && s["completed"] is System.Text.Json.JsonElement el && el.GetBoolean());
+            }
+        }
+        catch { }
+    }
+
+    var subtaskProgress = totalSubtasks > 0 ? (int)((completedSubtasks / (double)totalSubtasks) * 100) : 0;
+
+    // Card border color based on priority
+    var borderColor = Model.Priority switch
+    {
+        "critical" => "#BF2600",
+        "highest" => "#DE350B",
+        "high" => "#FF5630",
+        _ => "#DFE1E6"
+    };
+
+    // Due date formatting
+    string dueText = "";
+    string dueColor = "#5E6C84";
+    if (Model.EstimatedTime.HasValue)
+    {
+        var daysLeft = (Model.EstimatedTime.Value - DateTime.UtcNow).Days;
+        if (isOverdue)
+        {
+            dueText = "Overdue";
+            dueColor = "#DE350B";
+        }
+        else if (daysLeft == 0)
+        {
+            dueText = "Due today";
+            dueColor = "#FF8B00";
+        }
+        else if (daysLeft == 1)
+        {
+            dueText = "Due tomorrow";
+            dueColor = "#FF8B00";
+        }
+        else if (daysLeft <= 7)
+        {
+            dueText = $"{daysLeft} days left";
+            dueColor = "#5E6C84";
+        }
+        else
+        {
+            dueText = Model.EstimatedTime.Value.ToString("MMM dd");
+            dueColor = "#5E6C84";
+        }
+    }
+
+    // Helper for time since
+    string GetTimeSince(DateTime date)
+    {
+        var seconds = (int)(DateTime.UtcNow - date).TotalSeconds;
+        if (seconds < 60) return "just now";
+        if (seconds < 3600) return $"{seconds / 60}m ago";
+        if (seconds < 86400) return $"{seconds / 3600}h ago";
+        if (seconds < 604800) return $"{seconds / 86400}d ago";
+        return date.ToString("MMM dd");
+    }
+
+    var createdTimeAgo = GetTimeSince(Model.CreatedAt);
+}
+
+<div class="task-card rounded-lg cursor-pointer transition-all duration-200 hover:shadow-lg @(isOverdue ? "task-overdue" : "") @(isDueSoon ? "task-due-soon" : "")"
+     data-task-id="@Model.Id"
+     data-category-id="@Model.CategoryId"
+     draggable="true"
+     style="background: #FFFFFF; border: 1px solid @borderColor; @(isOverdue ? "border-left: 4px solid #DE350B;" : (Model.Priority == "critical" || Model.Priority == "highest" || Model.Priority == "high" ? $"border-left: 4px solid {borderColor};" : ""))">
+    
+    <!-- Card Header: Checkbox + Category -->
+    <div class="flex items-center justify-between p-3 pb-0">
+        <div class="flex items-center gap-2">
+            <input type="checkbox" 
+                   class="task-checkbox w-4 h-4 rounded cursor-pointer" 
+                   data-task-id="@Model.Id" 
+                   onclick="event.stopPropagation();" 
+                   style="accent-color: #0052CC;">
+            
+            @if (Model.Category != null)
+            {
+                <span class="task-category px-2 py-0.5 rounded text-xs font-medium"
+                      style="background: @(Model.Category.Color)15; color: @Model.Category.Color; border: 1px solid @(Model.Category.Color)30;">
+                    @Model.Category.Name
+                </span>
+            }
+        </div>
+        
+        <!-- Task ID Badge -->
+        <span class="text-xs font-mono px-1.5 py-0.5 rounded" style="background: #F4F5F7; color: #5E6C84;">
+            #@Model.Id
+        </span>
+    </div>
+    
+    <!-- Card Body -->
+    <div class="p-3">
+        <!-- Title -->
+        <h3 class="task-title font-semibold text-sm mb-2 leading-tight" style="color: #172B4D;">
+            @Model.Title
+        </h3>
+        
+        <!-- Description (truncated) -->
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p class="task-description text-xs mb-3 line-clamp-2" style="color: #5E6C84;">
+                @(Model.Description.Length > 100 ? Model.Description.Substring(0, 100) + "..." : Model.Description)
+            </p>
+        }
+
+        <!-- Subtasks Progress Bar -->
+        @if (totalSubtasks > 0)
+        {
+            <div class="mb-3">
+                <div class="flex items-center justify-between text-xs mb-1">
+                    <span style="color: #5E6C84;">Subtasks</span>
+                    <span class="font-medium" style="color: @(completedSubtasks == totalSubtasks ? "#00875A" : "#172B4D");">
+                        @completedSubtasks/@totalSubtasks
+                    </span>
+                </div>
+                <div class="w-full h-1.5 rounded-full" style="background: #DFE1E6;">
+                    <div class="h-full rounded-full transition-all duration-300" 
+                         style="width: @(subtaskProgress)%; background: @(completedSubtasks == totalSubtasks ? "#00875A" : "#0052CC");"></div>
+                </div>
+            </div>
+        }
+
+        <!-- Due Date Alert -->
+        @if (!string.IsNullOrEmpty(dueText))
+        {
+            <div class="flex items-center gap-1.5 mb-3 px-2 py-1.5 rounded text-xs font-medium @(isOverdue ? "animate-pulse" : "")"
+                 style="background: @(isOverdue ? "#FFEBE6" : (isDueSoon ? "#FFF0B3" : "#F4F5F7")); color: @dueColor;">
+                @if (isOverdue)
+                {
+                    <span>⚠️</span>
+                }
+                else
+                {
+                    <span>📅</span>
+                }
+                <span>@dueText</span>
+            </div>
+        }
+
+        <!-- Meta Info Row -->
+        <div class="flex items-center flex-wrap gap-3 text-xs" style="color: #5E6C84;">
+            @if (totalHours > 0)
+            {
+                <div class="flex items-center gap-1" title="Time logged">
+                    <span>⏱️</span>
+                    <span class="font-medium">@totalHours h</span>
+                </div>
+            }
+            
+            @if (commentCount > 0)
+            {
+                <div class="flex items-center gap-1" title="@commentCount comment(s)">
+                    <span>💬</span>
+                    <span class="font-medium">@commentCount</span>
+                </div>
+            }
+            
+            @if (hasDependencies)
+            {
+                <div class="flex items-center gap-1" title="Has dependencies">
+                    <span>🔗</span>
+                </div>
+            }
+        </div>
+    </div>
+    
+    <!-- Card Footer: Priority Badge -->
+    <div class="px-3 pb-3 pt-0">
+        <div class="flex items-center justify-between">
+            <span class="task-priority inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-bold uppercase tracking-wide"
+                  style="background: @priorityBg; color: @priorityText;">
+                <span>@priorityIcon</span>
+                <span>@priorityLabel</span>
+            </span>
+            
+            <!-- Created date -->
+            <span class="text-xs" style="color: #A5ADBA;" title="Created @Model.CreatedAt.ToString("MMM dd, yyyy")">
+                @createdTimeAgo
+            </span>
+        </div>
+    </div>
+</div>

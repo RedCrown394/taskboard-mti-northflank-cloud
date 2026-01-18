@@ -1,0 +1,159 @@
+﻿@model List<Task_Board_Project.Models.Category>
+
+<div id="task-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center" style="background: rgba(9, 30, 66, 0.54);">
+    <div class="modal rounded-lg w-full max-w-xl mx-4 max-h-[90vh] overflow-y-auto" style="background: #FFFFFF;">
+        <div class="p-6">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-6">
+                <h2 id="modal-title" class="text-xl font-semibold" style="color: #172B4D;">Create Task</h2>
+                <button id="close-modal-btn" class="p-1 rounded hover:bg-gray-100" style="color: #5E6C84;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="task-form">
+                <input type="hidden" id="task-id" value="">
+                
+                <!-- Single Column Layout -->
+                <div class="space-y-4">
+                    <!-- Title -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Title *</label>
+                        <input type="text" id="task-title-input" required placeholder="Enter task title"
+                               class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Description</label>
+                        <textarea id="task-description-input" rows="3" placeholder="Add a description..."
+                                  class="w-full px-3 py-2 border rounded text-sm resize-none" style="border-color: #DFE1E6;"></textarea>
+                    </div>
+
+                    <!-- Status & Priority (side by side) -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Status</label>
+                            <select id="task-status-input" class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                                <option value="backlog">Backlog</option>
+                                <option value="todo" selected>To Do</option>
+                                <option value="progress">In Progress</option>
+                                <option value="review">Review</option>
+                                <option value="done">Done</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Priority</label>
+                            <select id="task-priority-input" class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                                <option value="critical">Critical</option>
+                                <option value="highest">Highest</option>
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                                <option value="lowest">Lowest</option>
+                                <option value="trivial">Trivial</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Category</label>
+                        <select id="task-category-input" class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                            <option value="">No Category</option>
+                            @foreach (var cat in Model)
+                            {
+                                <option value="@cat.Id">@cat.Name</option>
+                            }
+                        </select>
+                    </div>
+
+                    <!-- Due Date -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Due Date</label>
+                        <input type="datetime-local" id="task-estimated-time-input"
+                               class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                    </div>
+
+                    <!-- Subtasks -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Subtasks</label>
+                        <div id="subtasks-container" class="space-y-2 mb-2"></div>
+                        <button type="button" id="add-subtask-btn" class="text-sm font-medium flex items-center gap-1" style="color: #0052CC;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add subtask
+                        </button>
+                    </div>
+
+                    <!-- Dependencies -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2" style="color: #172B4D;">Dependencies</label>
+                        <div id="dependencies-container" class="space-y-2 mb-2"></div>
+                        <select id="add-dependency-select" class="w-full px-3 py-2 border rounded text-sm" style="border-color: #DFE1E6;">
+                            <option value="">+ Add dependency...</option>
+                        </select>
+                    </div>
+
+                    <!-- Time Tracking (Edit Mode Only) -->
+                    <div id="time-tracking-section" class="hidden border-t pt-4" style="border-color: #DFE1E6;">
+                        <label class="block text-sm font-semibold mb-3" style="color: #172B4D;">Time Tracking</label>
+                        <div class="p-3 rounded mb-3" style="background: #F4F5F7;">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm" style="color: #5E6C84;">Total Time Logged:</span>
+                                <span id="total-time-display" class="text-lg font-semibold" style="color: #172B4D;">0h</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <input type="number" id="time-hours-input" min="0.5" step="0.5" placeholder="Hours"
+                                   class="px-2 py-1 border rounded text-sm" style="border-color: #DFE1E6;">
+                            <input type="date" id="time-date-input"
+                                   class="px-2 py-1 border rounded text-sm" style="border-color: #DFE1E6;">
+                        </div>
+                        <input type="text" id="time-description-input" placeholder="What did you work on?"
+                               class="w-full px-2 py-1 border rounded text-sm mb-2" style="border-color: #DFE1E6;">
+                        <button type="button" id="add-time-entry-btn" class="px-3 py-1 rounded text-sm font-medium text-white" style="background: #0052CC;">
+                            Log Time
+                        </button>
+                        <div id="time-entries-list" class="mt-3 space-y-2"></div>
+                    </div>
+
+                    <!-- Comments (Edit Mode Only) -->
+                    <div id="comments-section" class="hidden border-t pt-4" style="border-color: #DFE1E6;">
+                        <label class="block text-sm font-semibold mb-3" style="color: #172B4D;">Comments</label>
+                        <textarea id="new-comment-input" rows="2" placeholder="Add a comment..."
+                                  class="w-full px-3 py-2 border rounded text-sm resize-none mb-2" style="border-color: #DFE1E6;"></textarea>
+                        <button type="button" id="add-comment-btn" class="px-3 py-1 rounded text-sm font-medium text-white mb-3" style="background: #0052CC;">
+                            Add Comment
+                        </button>
+                        <div id="comments-list" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t" style="border-color: #DFE1E6;">
+                    <button type="submit" id="submit-task-btn" class="px-4 py-2 rounded font-medium text-sm text-white" style="background: #0052CC;">
+                        Create
+                    </button>
+                    <button type="button" id="duplicate-task-btn" class="px-4 py-2 rounded font-medium text-sm hidden" style="color: #0052CC;">
+                        Duplicate
+                    </button>
+                    <button type="button" id="archive-task-btn" class="px-4 py-2 rounded font-medium text-sm hidden" style="color: #FF8B00;">
+                        Archive
+                    </button>
+                    <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded font-medium text-sm" style="color: #42526E;">
+                        Cancel
+                    </button>
+                    <button type="button" id="delete-task-btn" class="ml-auto px-4 py-2 rounded font-medium text-sm hidden" style="color: #DE350B;">
+                        Delete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
